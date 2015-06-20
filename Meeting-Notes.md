@@ -19,5 +19,5 @@ We will collaborate on the assignments, post the finish products here, and then 
 
 I am going to create the initial files for the project and then everyone will update the class for which they are responsible.
 
-There were questions about what homework is due this week.  I checked the syllabus and it looks like the **test plan** is due.  See Week 3 Assignment.
+There were questions about what homework is due this week.  I checked the syllabus and it looks like the **test plan** is due.  See [Week 3 Assignment](https://github.com/gc-cmsc495/PythonBacktester/wiki/Week-3-Assignment).
 
