@@ -1,3 +1,3 @@
 Welcome to the PythonBacktester wiki!
 
-ADD WIKI TEXT HERE
+[Project Description](https://github.com/gc-cmsc495/PythonBacktester/wiki/Project-Description)
