@@ -96,7 +96,7 @@ and ensure events are independent by ensuring no trade overlapping.
 |20150427|20150504|132.82|128.16|AAPL|5|HIGH_VOLUME|
 
 
-The `markout_length` is in units of `STRATEGY.period_length'.  Every time the indidcator returns true, we note the trade
+The `markout_length` is in units of `STRATEGY.period_length`.  Every time the indidcator returns true, we note the trade
 `entry_date` and the caculate the `exit_date` as: 
 
 `exit_date = entry_date + markout_length`
