@@ -6,7 +6,7 @@ Program Class Assignments:
 2. Data Class -> Nancy
 3. IndicatorLibrary Class -> Pierce
 4. Trade Manager Class -> Garrett
-5. Analysis Class -> Justin?
+5. Analysis Class -> Justin
 6. Report Class -> TDB?
 7. Main Program -> All
 8. Documentation -> All
