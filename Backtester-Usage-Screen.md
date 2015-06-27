@@ -1,0 +1,1 @@
+![Usage Screen](http://www.gcasey.com/images/backtester_usage.PNG)
