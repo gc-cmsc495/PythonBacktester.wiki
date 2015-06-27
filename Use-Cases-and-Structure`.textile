@@ -1,0 +1,103 @@
+<pre>
+main application runBacktester.py
+
+imports:
+
+Config
+TradeManager
+ReportWriter
+
+1. setup_backtest
+  1.a. instantiate Config object
+  1.b. start logging
+2. Start TradeManager
+3. When TradeManger is finished, call ReportWriter
+
+## Config Class ##
+
+Use Case:
+  1. user provides main application with command-line arguments
+  2. main application instantiates the Config class as passes command-line arguments
+  3. Config class parses command-line arguments
+    3.a. Opens configuration file and parses
+    3.b. Verifies correctness of parameters and settings
+  4. Returns OK status or croaks with error
+  5. Main application and Classes requests settings via Config class immutable getter methods
+  6. Classes may set SHARABLE values via put method.
+
+## Trade Manager ##
+
+Imports: 
+
+Config
+DataManager
+IndicatorLibrary
+
+ Use Case:
+   1. Main application instantiates TradeManager with Config object.
+   2. TradeManager instantiates Datamanager and IndicatorLibrary
+   3. For each ticker in the portfolio
+       3.a. Request series of price data from DataManager
+       3.b. For each date
+           3.b.1. Pass date and price data to IndicatorLibrary for evaluation
+           3.b.2. If IndicatorLibrary return true.
+               3.b.2.a. For each markout-period
+                   3.b.2.a.1. request future date and price form Data Manager
+                   3.b.2.a.2. block any future Indicator queries until after future date
+                   3.b.2.a.3. write results to trade log
+
+## DataManager ##
+
+ Use Case:
+   1. Main application instantiates the DataManager
+       1.a. provides the following arguments
+           1.a.1 Sample period start date and end date
+           1.a.2 The maximum number of historical periods required by all Indicators
+               1.a.2.a.  allowing the DataManager to fetch enough data for indicators to have values on start date
+       1.b. DataManager initializes trade date calendar
+           1.b.1. If the end date is beyond current trade date calendar end date
+               1.b.1.a. Fetch GE price quote from Jan 1 1960 to now, store in data structures, write to file
+           1.b.2. else initialize calendar from calendar file
+   2. Main application passes ticker
+   3. DataManager Loads price and volume data for that ticker from YAHOO api or file (if caching is turned on)
+   4. DataManager is passed to IndicatorLibrary
+   5. IndicatorLibrary queries DataManager for serial price and/or volume data
+       5.a. returns iterator object with the time boundaries defined by the Indicator function
+
+## IndicatorLibrary ##
+
+ Use Case:
+   1. instantiated by TradeManager with DataManager object and indicator_list
+   2. for indicator (class method) in indicator_list
+       2.a. calculate Boolean result
+   3. return intersection of results (AND logic) of indicators in indicator_list
+
+
+## ReportWriter ##
+
+Includes:
+
+Config
+Analysis
+
+ Use Case:
+   1. Instantiated by main application, passed configuration object.
+   2. Instantiates Analysis class and passes path to trade log (value was set SHARABLE in config by TradeManager)
+   3. Builds well-formatted text from config settings and Analysis results
+   4. Outputs results to stat file
+
+
+## Analysis ##
+
+ Use Case:
+ 1. TradeManager writes to log file for each trade
+ 2. ReportWriter is called by main application to generate well-formatted text output
+ 3. ReportWrite calls Analysis class
+ 4. Analysis class reads and parses trade log file
+ 5. Provides methods to return:
+   5.a Average return in mark-out period
+   5.b Sample Standard Deviation of returns 
+   5.c Test-statistic for returns (mean * sqrt(count) / sampleStandardDeviation)
+   5.d Other statistics
+
+</pre>
